@@ -1,0 +1,262 @@
+/* AdminApprovalDashboard.module.css */
+
+.dashboardContainer {
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  padding: 3rem 1.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  text-align: center;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+
+.infoMessage {
+  text-align: center;
+  font-weight: 600;
+  margin-top: 2.5rem;
+}
+
+.requestCard {
+  background-color: #2a2a2a;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  border: 1px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.requestCardExpanded {
+  border-color: #00d4ff;
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.25);
+  transform: scale(1.01);
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .cardHeader {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cardSubtitle {
+  font-size: 0.875rem;
+  color: #b0b0b0;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .headerActions {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+}
+
+.statusBadge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.statusPending {
+  background-color: #8c8c8c;
+}
+
+.statusApproved {
+  background-color: #2ecc71;
+}
+
+.statusRejected {
+  background-color: #e74c3c;
+}
+
+.viewDetailsButton {
+  color: #00d4ff;
+  font-weight: 500;
+  transition: color 0.3s ease-in-out;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.viewDetailsButton:hover {
+  text-decoration: underline;
+}
+
+.cardBody {
+  border-top: 1px solid #444;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  color: #fff;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.inputLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #b0b0b0;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.cardSelect {
+  width: 100%;
+  border: 1px solid #444;
+  border-radius: 0.5rem;
+  background-color: #2a2a2a;
+  padding: 0.75rem;
+  color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.cardSelect:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.25);
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.actionButton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  color: #000;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.actionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.approveButton {
+  background-color: #00d4ff;
+}
+
+.approveButton:hover {
+  background-color: #00b2e6;
+  transform: scale(1.05);
+}
+
+.rejectButton {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.rejectButton:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+/* Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modalContent {
+  background-color: #2a2a2a;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  width: 100%;
+  max-width: 24rem;
+  border: 1px solid #00d4ff;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+
+.modalInput {
+  width: 100%;
+  border: 1px solid #444;
+  border-radius: 0.5rem;
+  background-color: #1a1a1a;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.modalInput:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.25);
+}
+
+.modalButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.modalCancelButton {
+  background-color: #444;
+  color: #fff;
+  font-weight: 600;
+}
+
+.modalSaveButton {
+  background-color: #00d4ff;
+  color: #000;
+  font-weight: 600;
+}
